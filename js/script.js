@@ -2,223 +2,299 @@
 (() => {
   "use strict";
 
-  const $ = (selector, context = document) => context.querySelector(selector);
-  const $$ = (selector, context = document) => [...context.querySelectorAll(selector)];
+  const doc = document;
+  const win = window;
 
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const desktopQuery = window.matchMedia("(min-width: 761px)");
+  const header = doc.querySelector("#header");
+  const menuToggle = doc.querySelector(".menu-toggle");
+  const navigation = doc.querySelector("#navigation");
+  const yearElement = doc.querySelector("#currentYear");
 
-  const header = $(".site-header");
-  const preloader = $(".preloader");
-  const menuToggle = $(".menu-toggle");
-  const navLinks = $(".nav-links");
+  const reducedMotion = win.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
 
-  /* =====================================================
-     PRELOADER
-  ===================================================== */
+  const desktopMotion = win.matchMedia(
+    "(min-width: 851px) and (hover: hover)"
+  ).matches;
 
-  const hidePreloader = () => {
-    preloader?.classList.add("done");
-    document.body.classList.remove("is-loading");
-  };
+  /* -------------------------------------------------------
+     BASICS
+  ------------------------------------------------------- */
 
-  if (document.readyState === "complete") {
-    window.setTimeout(hidePreloader, 350);
-  } else {
-    window.addEventListener("load", () => {
-      window.setTimeout(hidePreloader, 350);
-    }, { once: true });
+  if (yearElement) {
+    yearElement.textContent = String(new Date().getFullYear());
   }
 
-  // Safety fallback: the site must not remain hidden if an external image stalls.
-  window.setTimeout(hidePreloader, 2600);
+  /*
+   * Keep the page visible if JS doesn't initialize.
+   * Reveal animation CSS is activated only after setup.
+   */
 
-  /* =====================================================
-     HEADER
-  ===================================================== */
+  doc.documentElement.classList.add("js-ready");
 
-  const updateHeader = () => {
-    header?.classList.toggle("scrolled", window.scrollY > 30);
-  };
+  /* -------------------------------------------------------
+     HEADER SCROLL STATE
+  ------------------------------------------------------- */
 
-  window.addEventListener("scroll", updateHeader, { passive: true });
+  let lastScrollY = win.scrollY;
+  let scrollTicking = false;
+
+  function updateHeader() {
+    if (!header) return;
+
+    const currentY = win.scrollY;
+
+    header.classList.toggle("scrolled", currentY > 35);
+
+    lastScrollY = currentY;
+    scrollTicking = false;
+  }
+
+  win.addEventListener(
+    "scroll",
+    () => {
+      if (scrollTicking) return;
+
+      scrollTicking = true;
+      win.requestAnimationFrame(updateHeader);
+    },
+    { passive: true }
+  );
+
   updateHeader();
 
-  /* =====================================================
+  /* -------------------------------------------------------
      MOBILE NAVIGATION
-  ===================================================== */
+  ------------------------------------------------------- */
 
-  const closeMenu = () => {
-    navLinks?.classList.remove("open");
-    menuToggle?.classList.remove("active");
-    menuToggle?.setAttribute("aria-expanded", "false");
-    menuToggle?.setAttribute("aria-label", "Abrir menú");
-    document.body.classList.remove("menu-open");
-  };
+  function closeNavigation() {
+    if (!menuToggle || !navigation) return;
 
-  menuToggle?.addEventListener("click", () => {
-    const isOpen = navLinks?.classList.toggle("open") ?? false;
+    menuToggle.classList.remove("active");
+    navigation.classList.remove("open");
 
-    menuToggle.classList.toggle("active", isOpen);
-    menuToggle.setAttribute("aria-expanded", String(isOpen));
-    menuToggle.setAttribute("aria-label", isOpen ? "Cerrar menú" : "Abrir menú");
-    document.body.classList.toggle("menu-open", isOpen);
-  });
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Abrir navegación");
 
-  $$(".nav-links a").forEach(link => {
-    link.addEventListener("click", closeMenu);
-  });
-
-  document.addEventListener("keydown", event => {
-    if (event.key === "Escape") closeMenu();
-  });
-
-  window.addEventListener("resize", () => {
-    if (window.innerWidth > 760) closeMenu();
-  });
-
-  /* =====================================================
-     FOOTER YEAR
-  ===================================================== */
-
-  const year = $("#year");
-
-  if (year) {
-    year.textContent = new Date().getFullYear();
+    doc.body.classList.remove("menu-open");
   }
 
-  /* =====================================================
-     MENU FILTER
-  ===================================================== */
+  function openNavigation() {
+    if (!menuToggle || !navigation) return;
 
-  const filterButtons = $$(".menu-tab");
-  const menuCards = $$(".menu-card");
+    menuToggle.classList.add("active");
+    navigation.classList.add("open");
 
-  filterButtons.forEach(button => {
-    button.addEventListener("click", () => {
-      const filter = button.dataset.filter;
+    menuToggle.setAttribute("aria-expanded", "true");
+    menuToggle.setAttribute("aria-label", "Cerrar navegación");
 
-      filterButtons.forEach(item => {
-        const active = item === button;
+    doc.body.classList.add("menu-open");
+  }
 
-        item.classList.toggle("is-active", active);
-        item.setAttribute("aria-pressed", String(active));
-      });
+  menuToggle?.addEventListener("click", () => {
+    const isOpen =
+      navigation?.classList.contains("open") ?? false;
 
-      menuCards.forEach(card => {
-        const visible = filter === "all" || card.dataset.category === filter;
-
-        card.classList.toggle("is-hidden", !visible);
-
-        if (visible && window.gsap && !reduceMotion) {
-          gsap.fromTo(
-            card,
-            { autoAlpha: 0, y: 18 },
-            {
-              autoAlpha: 1,
-              y: 0,
-              duration: 0.45,
-              ease: "power2.out",
-              clearProps: "opacity,visibility,transform"
-            }
-          );
-        }
-      });
-    });
+    if (isOpen) {
+      closeNavigation();
+    } else {
+      openNavigation();
+    }
   });
 
-  /* =====================================================
-     STORY RAIL — HORIZONTAL SCROLL ON DESKTOP
-  ===================================================== */
+  navigation?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", closeNavigation);
+  });
 
-  const storySection = $(".story-section");
-  const storyViewport = $(".story-viewport");
-  const storyTrack = $(".story-track");
-  const storyProgress = $(".story-progress i");
-  const storyCounter = $(".story-counter");
-
-  let storyTrigger = null;
-
-  const updateStoryProgress = progress => {
-    if (storyProgress) {
-      storyProgress.style.width = `${Math.min(100, Math.max(0, progress * 100))}%`;
+  doc.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      closeNavigation();
     }
+  });
 
-    if (storyCounter) {
-      const current = Math.min(3, Math.floor(progress * 3) + 1);
-      storyCounter.innerHTML = `${String(current).padStart(2, "0")} <b>/ 03</b>`;
+  win.addEventListener("resize", () => {
+    if (win.innerWidth > 850) {
+      closeNavigation();
     }
-  };
+  });
 
-  /* =====================================================
-     GSAP ANIMATIONS
-  ===================================================== */
+  /* -------------------------------------------------------
+     IMAGE ERROR FALLBACK
+  ------------------------------------------------------- */
 
-  const initAnimations = () => {
-    if (!window.gsap || !window.ScrollTrigger || reduceMotion) {
-      $$(".reveal").forEach(element => element.classList.add("is-visible"));
+  doc.querySelectorAll("img").forEach((image) => {
+    image.addEventListener(
+      "error",
+      () => {
+        image.classList.add("image-failed");
+
+        /*
+         * Preserve card/background layout.
+         * Avoid repeated error processing.
+         */
+
+        image.dataset.failed = "true";
+      },
+      { once: true }
+    );
+  });
+
+  /* -------------------------------------------------------
+     INTERSECTION OBSERVER REVEALS
+     Works without GSAP.
+  ------------------------------------------------------- */
+
+  const revealElements = [...doc.querySelectorAll(".reveal")];
+
+  function revealAll() {
+    revealElements.forEach((element) => {
+      element.classList.add("is-visible");
+    });
+  }
+
+  if (reducedMotion || !("IntersectionObserver" in win)) {
+    revealAll();
+  } else {
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        });
+      },
+      {
+        threshold: 0.12,
+        rootMargin: "0px 0px -35px 0px"
+      }
+    );
+
+    revealElements.forEach((element) => {
+      revealObserver.observe(element);
+    });
+  }
+
+  /* -------------------------------------------------------
+     GSAP SCROLL MOTION ENHANCEMENT
+     Native reveal observer remains the fallback.
+  ------------------------------------------------------- */
+
+  function initGSAP() {
+    if (
+      reducedMotion ||
+      !win.gsap ||
+      !win.ScrollTrigger
+    ) {
       return;
     }
 
+    const gsap = win.gsap;
+    const ScrollTrigger = win.ScrollTrigger;
+
     gsap.registerPlugin(ScrollTrigger);
 
-    /* HERO INTRO */
+    /*
+     * Hero image slow parallax.
+     * Motion is intentionally subtle to avoid excessive
+     * movement and visual fatigue.
+     */
 
-    const heroTimeline = gsap.timeline({
-      defaults: { ease: "power3.out" }
+    const heroImage = doc.querySelector(".hero-background img");
+
+    if (heroImage && desktopMotion) {
+      gsap.to(heroImage, {
+        yPercent: 8,
+        scale: 1.1,
+        ease: "none",
+        scrollTrigger: {
+          trigger: ".hero",
+          start: "top top",
+          end: "bottom top",
+          scrub: 1.2
+        }
+      });
+    }
+
+    /*
+     * Cinematic image parallax on selected sections.
+     */
+
+    if (desktopMotion) {
+      doc.querySelectorAll(
+        ".statement-image img, .final-cta-bg"
+      ).forEach((image) => {
+        gsap.fromTo(
+          image,
+          { yPercent: -4 },
+          {
+            yPercent: 5,
+            ease: "none",
+            scrollTrigger: {
+              trigger: image.closest("section"),
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 1
+            }
+          }
+        );
+      });
+    }
+
+    /*
+     * Section heading entrance.
+     * Skip items already visible, so there is no double reveal.
+     */
+
+    doc.querySelectorAll(".section-heading").forEach((heading) => {
+      const items = heading.querySelectorAll(".eyebrow, .section-title");
+
+      items.forEach((item) => {
+        if (item.classList.contains("is-visible")) return;
+
+        gsap.fromTo(
+          item,
+          {
+            y: 24,
+            autoAlpha: 0
+          },
+          {
+            y: 0,
+            autoAlpha: 1,
+            duration: 0.85,
+            ease: "power3.out",
+            clearProps: "transform",
+            scrollTrigger: {
+              trigger: heading,
+              start: "top 82%",
+              once: true
+            }
+          }
+        );
+      });
     });
 
-    heroTimeline
-      .from(".hero-eyebrow", {
-        y: 18,
-        autoAlpha: 0,
-        duration: 0.8
-      })
-      .from(".hero-title span", {
-        yPercent: 110,
-        autoAlpha: 0,
-        duration: 1.05,
-        stagger: 0.12
-      }, "-=0.35")
-      .from(".hero-title em", {
-        yPercent: 85,
-        autoAlpha: 0,
-        duration: 1.1
-      }, "-=0.7")
-      .from(".hero-description", {
-        y: 20,
-        autoAlpha: 0,
-        duration: 0.7
-      }, "-=0.65")
-      .from(".hero-actions .button", {
-        y: 15,
-        autoAlpha: 0,
-        duration: 0.65,
-        stagger: 0.12
-      }, "-=0.45")
-      .from(".hero-bottom", {
-        y: 12,
-        autoAlpha: 0,
-        duration: 0.6
-      }, "-=0.3");
+    /*
+     * Gentle image zoom-in on scroll.
+     */
 
-    /* EDITORIAL REVEALS */
+    doc.querySelectorAll(
+      ".signature-card, .gallery-item"
+    ).forEach((card) => {
+      const image = card.querySelector("img");
 
-    $$(".reveal").forEach(element => {
+      if (!image) return;
+
       gsap.fromTo(
-        element,
+        image,
+        { scale: 1.08 },
         {
-          autoAlpha: 0,
-          y: 34
-        },
-        {
-          autoAlpha: 1,
-          y: 0,
-          duration: 0.95,
+          scale: 1,
+          duration: 1.2,
           ease: "power3.out",
-          clearProps: "opacity,visibility,transform",
           scrollTrigger: {
-            trigger: element,
+            trigger: card,
             start: "top 88%",
             once: true
           }
@@ -226,255 +302,118 @@
       );
     });
 
-    /* IMAGE PARALLAX */
+    ScrollTrigger.refresh();
+  }
 
-    $$(".intro-visual img, .gallery-item img").forEach(image => {
-      gsap.fromTo(
-        image,
-        { yPercent: -4 },
-        {
-          yPercent: 4,
-          ease: "none",
-          scrollTrigger: {
-            trigger: image,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: 1
-          }
-        }
-      );
-    });
+  /*
+   * GSAP scripts are loaded with defer before this script.
+   * If CDN is blocked, native CSS and IntersectionObserver
+   * effects continue to work.
+   */
 
-    /* HERO IMAGE PARALLAX */
+  initGSAP();
 
-    const heroImage = $(".hero-media img");
+  /* -------------------------------------------------------
+     HERO POINTER DEPTH
+  ------------------------------------------------------- */
 
-    if (heroImage) {
-      gsap.to(heroImage, {
-        yPercent: 13,
-        ease: "none",
-        scrollTrigger: {
-          trigger: ".hero",
-          start: "top top",
-          end: "bottom top",
-          scrub: 1
-        }
-      });
-    }
+  const hero = doc.querySelector(".hero");
+  const heroImage = doc.querySelector(".hero-background img");
 
-    /* SPECIALTY IMAGE REVEAL */
+  if (
+    hero &&
+    heroImage &&
+    desktopMotion &&
+    !reducedMotion &&
+    !win.gsap
+  ) {
+    let pointerFrame = null;
 
-    $$(".specialty-card").forEach((card, index) => {
-      const image = $("img", card);
+    hero.addEventListener("pointermove", (event) => {
+      if (pointerFrame) {
+        win.cancelAnimationFrame(pointerFrame);
+      }
 
-      if (!image) return;
+      pointerFrame = win.requestAnimationFrame(() => {
+        const rect = hero.getBoundingClientRect();
 
-      gsap.fromTo(
-        image,
-        { scale: 1.13, clipPath: "inset(8% 4% 8% 4% round 28px)" },
-        {
-          scale: 1,
-          clipPath: "inset(0% 0% 0% 0% round 0px)",
-          duration: 1.2,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: card,
-            start: "top 86%",
-            once: true
-          }
-        }
-      );
-    });
+        const normalizedX =
+          (event.clientX - rect.left) / rect.width - 0.5;
 
-    /* HORIZONTAL STORY — DESKTOP ONLY */
+        const normalizedY =
+          (event.clientY - rect.top) / rect.height - 0.5;
 
-    const media = gsap.matchMedia();
-
-    media.add("(min-width: 761px)", () => {
-      if (!storySection || !storyViewport || !storyTrack) return;
-
-      const distance = () => Math.max(
-        0,
-        storyTrack.scrollWidth - window.innerWidth + 72
-      );
-
-      if (distance() <= 0) return;
-
-      const horizontalTween = gsap.to(storyTrack, {
-        x: () => -distance(),
-        ease: "none",
-        scrollTrigger: {
-          trigger: storySection,
-          start: "top top",
-          end: () => `+=${distance()}`,
-          pin: storyViewport,
-          scrub: 1,
-          invalidateOnRefresh: true,
-          anticipatePin: 1,
-
-          onUpdate: self => {
-            updateStoryProgress(self.progress);
-          }
-        }
-      });
-
-      storyTrigger = horizontalTween.scrollTrigger;
-
-      return () => {
-        storyTrigger = null;
-        updateStoryProgress(0);
-      };
-    });
-
-    /* STORY RAIL — MOBILE NATURAL SCROLL */
-
-    media.add("(max-width: 760px)", () => {
-      updateStoryProgress(0);
-
-      const panels = $$(".story-panel");
-
-      if (!panels.length || !("IntersectionObserver" in window)) return;
-
-      const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (!entry.isIntersecting) return;
-
-          const index = panels.indexOf(entry.target);
-          updateStoryProgress((index + 1) / panels.length);
-        });
-      }, {
-        root: storyTrack,
-        threshold: 0.6
-      });
-
-      panels.forEach(panel => observer.observe(panel));
-
-      return () => observer.disconnect();
-    });
-
-    /* REFRESH AFTER FONTS AND IMAGES */
-
-    window.addEventListener("load", () => {
-      ScrollTrigger.refresh();
-    }, { once: true });
-
-    document.fonts?.ready.then(() => {
-      ScrollTrigger.refresh();
-    });
-  };
-
-  /* =====================================================
-     3D CARD TILT — POINTER DEVICES ONLY
-  ===================================================== */
-
-  const initCardTilt = () => {
-    if (
-      reduceMotion ||
-      !window.matchMedia("(hover: hover) and (pointer: fine)").matches
-    ) {
-      return;
-    }
-
-    $$(".specialty-card, .menu-card").forEach(card => {
-      let frame = null;
-
-      card.addEventListener("pointermove", event => {
-        const rect = card.getBoundingClientRect();
-
-        const x = (event.clientX - rect.left) / rect.width;
-        const y = (event.clientY - rect.top) / rect.height;
-
-        const rotateY = (x - 0.5) * 3;
-        const rotateX = (0.5 - y) * 3;
-
-        if (frame) cancelAnimationFrame(frame);
-
-        frame = requestAnimationFrame(() => {
-          card.style.transform =
-            `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-3px)`;
-        });
-      });
-
-      card.addEventListener("pointerleave", () => {
-        if (frame) cancelAnimationFrame(frame);
-
-        card.style.transform =
-          "perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0)";
+        heroImage.style.transform =
+          `scale(1.06) translate(${normalizedX * -10}px, ${normalizedY * -8}px)`;
       });
     });
-  };
 
-  /* =====================================================
-     BUTTON POINTER FEEDBACK
-  ===================================================== */
+    hero.addEventListener("pointerleave", () => {
+      heroImage.style.transform = "scale(1.04)";
+    });
+  }
 
-  const initButtonFeedback = () => {
-    if (
-      reduceMotion ||
-      !window.matchMedia("(hover: hover) and (pointer: fine)").matches
-    ) {
-      return;
-    }
+  /* -------------------------------------------------------
+     MAGNETIC-LITE BUTTON MICROINTERACTION
+     Small translation only; no cursor chasing.
+  ------------------------------------------------------- */
 
-    $$(".button").forEach(button => {
-      button.addEventListener("pointermove", event => {
+  if (desktopMotion && !reducedMotion) {
+    doc.querySelectorAll(
+      ".hero-actions .glass-button, .final-cta .glass-button"
+    ).forEach((button) => {
+      button.addEventListener("pointermove", (event) => {
         const rect = button.getBoundingClientRect();
 
-        const x = ((event.clientX - rect.left) / rect.width - 0.5) * 3;
-        const y = ((event.clientY - rect.top) / rect.height - 0.5) * 3;
+        const x =
+          (event.clientX - rect.left - rect.width / 2) * 0.04;
+
+        const y =
+          (event.clientY - rect.top - rect.height / 2) * 0.04;
 
         button.style.transform =
-          `translate3d(${x}px, ${y - 2}px, 0)`;
+          `translate3d(${x}px, ${y}px, 0)`;
       });
 
       button.addEventListener("pointerleave", () => {
         button.style.transform = "";
       });
     });
-  };
-
-  /* =====================================================
-     FALLBACK REVEALS
-  ===================================================== */
-
-  const initFallbackReveals = () => {
-    if (window.gsap && window.ScrollTrigger && !reduceMotion) return;
-
-    if (!("IntersectionObserver" in window)) {
-      $$(".reveal").forEach(element => element.classList.add("is-visible"));
-      return;
-    }
-
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-
-        entry.target.classList.add("is-visible");
-        observer.unobserve(entry.target);
-      });
-    }, {
-      threshold: 0.12,
-      rootMargin: "0px 0px -30px 0px"
-    });
-
-    $$(".reveal").forEach(element => observer.observe(element));
-  };
-
-  /* =====================================================
-     INITIALIZE
-  ===================================================== */
-
-  const initialize = () => {
-    initFallbackReveals();
-    initAnimations();
-    initCardTilt();
-    initButtonFeedback();
-  };
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initialize, { once: true });
-  } else {
-    initialize();
   }
+
+  /* -------------------------------------------------------
+     ANCHOR OFFSET
+     Smooth scroll respects fixed header height.
+  ------------------------------------------------------- */
+
+  doc.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener("click", (event) => {
+      const href = anchor.getAttribute("href");
+
+      if (!href || href === "#") return;
+
+      const target = doc.querySelector(href);
+
+      if (!target) return;
+
+      event.preventDefault();
+
+      const headerHeight =
+        header?.getBoundingClientRect().height ?? 0;
+
+      const targetTop =
+        target.getBoundingClientRect().top +
+        win.scrollY -
+        headerHeight -
+        12;
+
+      win.scrollTo({
+        top: targetTop,
+        behavior: reducedMotion ? "auto" : "smooth"
+      });
+
+      closeNavigation();
+    });
+  });
 
 })();
