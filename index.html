@@ -4,35 +4,58 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#100f0e" />
+  <meta name="theme-color" content="#11100e" />
 
-  <meta name="description" content="D’Freddy Parrillada. Una experiencia de parrilla, sabor y momentos para compartir en Santo Domingo Este." />
+  <meta
+    name="description"
+    content="D’Freddy Parrillada. Parrilla, sabor y momentos para compartir en Santo Domingo Este."
+  />
+
+  <meta property="og:title" content="D’Freddy Parrillada | Fire & Flavor" />
+  <meta
+    property="og:description"
+    content="Descubre la experiencia de D’Freddy Parrillada en Santo Domingo Este."
+  />
+  <meta
+    property="og:image"
+    content="https://img02.restaurantguru.com/c483-DFreddy-Parrillada-food.jpg"
+  />
 
   <title>D’Freddy Parrillada — Fire & Flavor</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://img02.restaurantguru.com" />
 
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+    rel="stylesheet"
+  />
 
   <link rel="stylesheet" href="css/style.css" />
 
-  <!-- GSAP enhancement: the page remains functional without it -->
+  <!-- GSAP -->
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- JavaScript del sitio -->
   <script defer src="js/script.js"></script>
 </head>
 
 <body>
-  <div class="ambient ambient-one"></div>
-  <div class="ambient ambient-two"></div>
-  <div class="noise-overlay"></div>
+  <a class="skip-link" href="#main-content">Saltar al contenido</a>
 
+  <!-- Ambient background -->
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div class="noise-overlay" aria-hidden="true"></div>
+
+  <!-- HEADER -->
   <header class="site-header" id="header">
     <nav class="navbar container" aria-label="Navegación principal">
 
-      <a class="brand" href="#home" aria-label="D’Freddy Parrillada inicio">
-        <span class="brand-symbol">
+      <a class="brand" href="#home" aria-label="D’Freddy Parrillada, inicio">
+        <span class="brand-symbol" aria-hidden="true">
           <span>D</span><span class="brand-symbol-accent">F</span>
         </span>
 
@@ -42,29 +65,45 @@
         </span>
       </a>
 
-      <button class="menu-toggle glass-button" aria-label="Abrir navegación" aria-expanded="false" aria-controls="navigation">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M4 8h16M4 16h16"/>
+      <button
+        class="menu-toggle glass-button"
+        type="button"
+        aria-label="Abrir navegación"
+        aria-expanded="false"
+        aria-controls="navigation"
+      >
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 8h16M4 16h16" />
         </svg>
       </button>
 
       <div class="nav-links" id="navigation">
         <a href="#experience">Experiencia</a>
+        <a href="#menu">Menú</a>
         <a href="#signature">Especialidades</a>
         <a href="#gallery">Galería</a>
         <a href="#location">Ubicación</a>
       </div>
 
-      <a class="glass-button nav-action" href="https://wa.me/18098664933" target="_blank" rel="noopener noreferrer">
-        <span>Contactar</span>
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M7 17 17 7M7 7h10v10"/>
+      <a
+        class="glass-button nav-action whatsapp-link"
+        href="https://wa.me/18098664933"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Contactar con D’Freddy por WhatsApp"
+      >
+        <svg class="whatsapp-icon" viewBox="0 0 32 32" aria-hidden="true">
+          <path
+            fill="currentColor"
+            d="M16.02 3C8.85 3 3.02 8.77 3.02 15.88c0 2.27.6 4.49 1.75 6.45L3 29l6.87-1.78a13.1 13.1 0 0 0 6.15 1.53h.01c7.16 0 13-5.78 13-12.88 0-3.45-1.35-6.69-3.8-9.12A12.94 12.94 0 0 0 16.02 3Zm0 23.55c-1.9 0-3.77-.51-5.4-1.48l-.39-.23-4.08 1.06 1.09-3.96-.25-.4a10.62 10.62 0 0 1-1.65-5.66c0-5.88 4.83-10.67 10.69-10.67 2.83 0 5.5 1.1 7.5 3.12a10.55 10.55 0 0 1 3.12 7.55c0 5.88-4.77 10.67-10.63 10.67Zm5.86-7.99c-.32-.16-1.9-.93-2.2-1.04-.3-.11-.52-.16-.74.16-.22.32-.85 1.04-1.04 1.25-.19.21-.38.24-.7.08-.32-.16-1.35-.5-2.57-1.59-.95-.84-1.59-1.88-1.78-2.2-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.57.16-.19.22-.32.32-.54.11-.21.06-.4-.03-.56-.08-.16-.74-1.76-1.01-2.41-.27-.64-.54-.55-.74-.56h-.63c-.22 0-.57.08-.87.4-.3.32-1.14 1.1-1.14 2.68s1.17 3.11 1.33 3.32c.16.21 2.3 3.5 5.58 4.9.78.34 1.39.55 1.86.7.78.25 1.49.21 2.05.13.63-.1 1.9-.78 2.17-1.54.27-.75.27-1.4.19-1.54-.08-.13-.3-.21-.62-.37Z"
+          />
         </svg>
+        <span>WhatsApp</span>
       </a>
     </nav>
   </header>
 
-  <main>
+  <main id="main-content">
 
     <!-- HERO -->
     <section class="hero" id="home">
@@ -73,14 +112,16 @@
           src="https://img02.restaurantguru.com/c483-DFreddy-Parrillada-food.jpg"
           alt=""
           fetchpriority="high"
+          decoding="async"
         />
       </div>
 
-      <div class="hero-vignette"></div>
-      <div class="hero-grid"></div>
+      <div class="hero-vignette" aria-hidden="true"></div>
+      <div class="hero-grid" aria-hidden="true"></div>
 
       <div class="container hero-layout">
         <div class="hero-content">
+
           <div class="eyebrow reveal">
             <span class="eyebrow-line"></span>
             SANTO DOMINGO ESTE · REPÚBLICA DOMINICANA
@@ -98,19 +139,26 @@
           </p>
 
           <div class="hero-actions reveal">
-            <a href="#experience" class="glass-button glass-button-primary">
-              Descubre D’Freddy
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M7 17 17 7M7 7h10v10"/>
+            <a href="#menu" class="glass-button glass-button-primary">
+              Explorar el menú
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 12h14m-6-6 6 6-6 6" />
               </svg>
             </a>
 
-            <a href="https://wa.me/18098664933" class="glass-button glass-button-secondary" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20l1.2-5.3A8.5 8.5 0 1 1 21 11.5Z"/>
-                <path d="M8.5 8.5c.4 2.4 2.4 4.4 4.8 4.8"/>
+            <a
+              href="https://wa.me/18098664933"
+              class="glass-button glass-button-secondary whatsapp-link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg class="whatsapp-icon" viewBox="0 0 32 32" aria-hidden="true">
+                <path
+                  fill="currentColor"
+                  d="M16.02 3C8.85 3 3.02 8.77 3.02 15.88c0 2.27.6 4.49 1.75 6.45L3 29l6.87-1.78a13.1 13.1 0 0 0 6.15 1.53h.01c7.16 0 13-5.78 13-12.88 0-3.45-1.35-6.69-3.8-9.12A12.94 12.94 0 0 0 16.02 3Zm0 23.55c-1.9 0-3.77-.51-5.4-1.48l-.39-.23-4.08 1.06 1.09-3.96-.25-.4a10.62 10.62 0 0 1-1.65-5.66c0-5.88 4.83-10.67 10.69-10.67 2.83 0 5.5 1.1 7.5 3.12a10.55 10.55 0 0 1 3.12 7.55c0 5.88-4.77 10.67-10.63 10.67Zm5.86-7.99c-.32-.16-1.9-.93-2.2-1.04-.3-.11-.52-.16-.74.16-.22.32-.85 1.04-1.04 1.25-.19.21-.38.24-.7.08-.32-.16-1.35-.5-2.57-1.59-.95-.84-1.59-1.88-1.78-2.2-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.57.16-.19.22-.32.32-.54.11-.21.06-.4-.03-.56-.08-.16-.74-1.76-1.01-2.41-.27-.64-.54-.55-.74-.56h-.63c-.22 0-.57.08-.87.4-.3.32-1.14 1.1-1.14 2.68s1.17 3.11 1.33 3.32c.16.21 2.3 3.5 5.58 4.9.78.34 1.39.55 1.86.7.78.25 1.49.21 2.05.13.63-.1 1.9-.78 2.17-1.54.27-.75.27-1.4.19-1.54-.08-.13-.3-.21-.62-.37Z"
+                />
               </svg>
-              Contactar
+              Hacer un pedido
             </a>
           </div>
 
@@ -130,24 +178,26 @@
 
       <div class="hero-bottom container">
         <span>01 — LA EXPERIENCIA</span>
+
         <a href="#experience" class="scroll-indicator">
-          SCROLL TO EXPLORE
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 4v16m-7-7 7 7 7-7"/>
+          DESCUBRIR
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 4v16m-7-7 7 7 7-7" />
           </svg>
         </a>
-        <span>LAT. 18° · SANTO DOMINGO</span>
+
+        <span>SANTO DOMINGO · RD</span>
       </div>
     </section>
 
-    <!-- INTRO -->
+    <!-- EXPERIENCE -->
     <section class="experience section-space" id="experience">
       <div class="container experience-grid">
 
         <div class="section-index reveal">
           <span class="index-number">01</span>
           <span class="index-line"></span>
-          <span class="index-label">OUR PHILOSOPHY</span>
+          <span class="index-label">LA EXPERIENCIA</span>
         </div>
 
         <div class="experience-copy">
@@ -167,10 +217,10 @@
             a compartir hacen de cada encuentro algo especial.
           </p>
 
-          <a href="#signature" class="text-link reveal">
-            EXPLORAR LA EXPERIENCIA
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M5 12h14m-6-6 6 6-6 6"/>
+          <a href="#menu" class="text-link reveal">
+            DESCUBRIR EL MENÚ
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12h14m-6-6 6 6-6 6" />
             </svg>
           </a>
         </div>
@@ -179,8 +229,9 @@
           <div class="experience-image-wrap">
             <img
               src="https://img02.restaurantguru.com/c1cf-Restaurant-DFreddy-Parrillada-steak.jpg"
-              alt="Carne preparada en D’Freddy Parrillada"
+              alt="Carne preparada a la parrilla"
               loading="lazy"
+              decoding="async"
             />
           </div>
 
@@ -195,7 +246,396 @@
       </div>
     </section>
 
-    <!-- SIGNATURE -->
+    <!-- MENU -->
+    <section class="menu-section section-space" id="menu">
+      <div class="container">
+
+        <div class="section-heading menu-heading">
+          <div>
+            <span class="eyebrow reveal">
+              <span class="eyebrow-line"></span>
+              DESCUBRE NUESTRA CARTA
+            </span>
+
+            <h2 class="section-title reveal">
+              El menú<br />
+              <em>de la parrilla.</em>
+            </h2>
+          </div>
+
+          <p class="section-description reveal">
+            Explora las opciones de D’Freddy y consulta directamente
+            por WhatsApp la disponibilidad, los precios y los detalles
+            de cada plato.
+          </p>
+        </div>
+
+        <!-- Categorías del menú -->
+        <div
+          class="menu-categories reveal"
+          role="group"
+          aria-label="Filtrar categorías del menú"
+        >
+          <button
+            class="menu-filter is-active"
+            type="button"
+            data-menu-filter="all"
+            aria-pressed="true"
+          >
+            Todo
+          </button>
+
+          <button
+            class="menu-filter"
+            type="button"
+            data-menu-filter="parrilladas"
+            aria-pressed="false"
+          >
+            Parrilladas
+          </button>
+
+          <button
+            class="menu-filter"
+            type="button"
+            data-menu-filter="carnes"
+            aria-pressed="false"
+          >
+            Carnes
+          </button>
+
+          <button
+            class="menu-filter"
+            type="button"
+            data-menu-filter="mariscos"
+            aria-pressed="false"
+          >
+            Pescados y mariscos
+          </button>
+
+          <button
+            class="menu-filter"
+            type="button"
+            data-menu-filter="acompanantes"
+            aria-pressed="false"
+          >
+            Acompañantes
+          </button>
+        </div>
+
+        <!-- Carrusel del menú -->
+        <div class="menu-carousel reveal" data-carousel="menu">
+
+          <div class="menu-carousel-top">
+            <span class="carousel-caption">SELECCIÓN D’FREDDY</span>
+
+            <div class="carousel-controls">
+              <button
+                class="carousel-arrow"
+                type="button"
+                data-carousel-prev
+                aria-label="Ver platos anteriores"
+              >
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M19 12H5m7 7-7-7 7-7" />
+                </svg>
+              </button>
+
+              <button
+                class="carousel-arrow"
+                type="button"
+                data-carousel-next
+                aria-label="Ver platos siguientes"
+              >
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M5 12h14m-7-7 7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div
+            class="menu-track"
+            data-carousel-track
+            aria-label="Platos del menú"
+          >
+
+            <!-- Parrillada -->
+            <article
+              class="menu-card"
+              data-menu-category="parrilladas"
+              data-menu-item="Parrillada"
+            >
+              <div class="menu-card-image">
+                <img
+                  src="https://img02.restaurantguru.com/c570-Restaurant-DFreddy-Parrillada-churrasco.jpg"
+                  alt="Parrillada y carnes a la brasa"
+                  loading="lazy"
+                  decoding="async"
+                />
+
+                <span class="menu-card-tag">A LA PARRILLA</span>
+              </div>
+
+              <div class="menu-card-content">
+                <div class="menu-card-meta">
+                  <span>01 / PARRILLADAS</span>
+                </div>
+
+                <h3>Parrillada</h3>
+
+                <p>
+                  Una opción para disfrutar el sabor de la parrilla.
+                  Consulta las combinaciones y tamaños disponibles.
+                </p>
+
+                <div class="menu-card-footer">
+                  <span class="price-note">Precio por confirmar</span>
+
+                  <button
+                    class="menu-order-button"
+                    type="button"
+                    data-order-item="Parrillada"
+                  >
+                    Pedir
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M5 12h14m-6-6 6 6-6 6" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Carne a la parrilla -->
+            <article
+              class="menu-card"
+              data-menu-category="carnes"
+              data-menu-item="Carnes a la parrilla"
+            >
+              <div class="menu-card-image">
+                <img
+                  src="https://img02.restaurantguru.com/c1cf-Restaurant-DFreddy-Parrillada-steak.jpg"
+                  alt="Corte de carne a la parrilla"
+                  loading="lazy"
+                  decoding="async"
+                />
+
+                <span class="menu-card-tag">FUEGO Y SABOR</span>
+              </div>
+
+              <div class="menu-card-content">
+                <div class="menu-card-meta">
+                  <span>02 / CARNES</span>
+                </div>
+
+                <h3>Carnes a la parrilla</h3>
+
+                <p>
+                  Consulta los cortes disponibles y sus respectivas
+                  preparaciones directamente con el restaurante.
+                </p>
+
+                <div class="menu-card-footer">
+                  <span class="price-note">Precio por confirmar</span>
+
+                  <button
+                    class="menu-order-button"
+                    type="button"
+                    data-order-item="Carnes a la parrilla"
+                  >
+                    Pedir
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M5 12h14m-6-6 6 6-6 6" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Cerdo -->
+            <article
+              class="menu-card"
+              data-menu-category="carnes"
+              data-menu-item="Cerdo a la parrilla"
+            >
+              <div class="menu-card-image">
+                <img
+                  src="https://img02.restaurantguru.com/cb10-DFreddy-Parrillada-meals.jpg"
+                  alt="Preparación de comida a la parrilla"
+                  loading="lazy"
+                  decoding="async"
+                />
+
+                <span class="menu-card-tag">SELECCIÓN DE LA CASA</span>
+              </div>
+
+              <div class="menu-card-content">
+                <div class="menu-card-meta">
+                  <span>03 / CARNES</span>
+                </div>
+
+                <h3>Cerdo a la parrilla</h3>
+
+                <p>
+                  Consulta las opciones de cerdo, cortes y disponibilidad
+                  para tu pedido.
+                </p>
+
+                <div class="menu-card-footer">
+                  <span class="price-note">Precio por confirmar</span>
+
+                  <button
+                    class="menu-order-button"
+                    type="button"
+                    data-order-item="Cerdo a la parrilla"
+                  >
+                    Pedir
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M5 12h14m-6-6 6 6-6 6" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Pescado -->
+            <article
+              class="menu-card"
+              data-menu-category="mariscos"
+              data-menu-item="Pescado"
+            >
+              <div class="menu-card-image">
+                <img
+                  src="https://img02.restaurantguru.com/c059-DFreddy-Parrillada-Santo-Domingo-Este-food.jpg"
+                  alt="Plato de comida del restaurante"
+                  loading="lazy"
+                  decoding="async"
+                />
+
+                <span class="menu-card-tag">SABOR DEL MAR</span>
+              </div>
+
+              <div class="menu-card-content">
+                <div class="menu-card-meta">
+                  <span>04 / PESCADOS</span>
+                </div>
+
+                <h3>Pescados</h3>
+
+                <p>
+                  Consulta las preparaciones de pescado disponibles
+                  y sus acompañantes.
+                </p>
+
+                <div class="menu-card-footer">
+                  <span class="price-note">Precio por confirmar</span>
+
+                  <button
+                    class="menu-order-button"
+                    type="button"
+                    data-order-item="Pescado"
+                  >
+                    Pedir
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M5 12h14m-6-6 6 6-6 6" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Acompañantes -->
+            <article
+              class="menu-card"
+              data-menu-category="acompanantes"
+              data-menu-item="Acompañantes"
+            >
+              <div class="menu-card-image">
+                <img
+                  src="https://img02.restaurantguru.com/c18a-DFreddy-Parrillada-dishes.jpg"
+                  alt="Selección de platos y acompañantes"
+                  loading="lazy"
+                  decoding="async"
+                />
+
+                <span class="menu-card-tag">PARA COMPLETAR</span>
+              </div>
+
+              <div class="menu-card-content">
+                <div class="menu-card-meta">
+                  <span>05 / ACOMPAÑANTES</span>
+                </div>
+
+                <h3>Acompañantes</h3>
+
+                <p>
+                  Pregunta por las guarniciones y opciones disponibles
+                  para acompañar tu plato.
+                </p>
+
+                <div class="menu-card-footer">
+                  <span class="price-note">Precio por confirmar</span>
+
+                  <button
+                    class="menu-order-button"
+                    type="button"
+                    data-order-item="Acompañantes"
+                  >
+                    Pedir
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M5 12h14m-6-6 6 6-6 6" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+          </div>
+
+          <div class="menu-carousel-bottom">
+            <div
+              class="carousel-progress"
+              role="progressbar"
+              aria-label="Progreso del carrusel"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+              data-carousel-progress
+            >
+              <span></span>
+            </div>
+
+            <span class="carousel-hint">
+              DESLIZA PARA DESCUBRIR
+            </span>
+          </div>
+        </div>
+
+        <div class="menu-note reveal">
+          <p>
+            Los precios y la disponibilidad deben confirmarse directamente
+            con D’Freddy Parrillada.
+          </p>
+
+          <a
+            href="https://wa.me/18098664933?text=Hola%2C%20quisiera%20consultar%20el%20men%C3%BA%20actualizado%20de%20D%E2%80%99Freddy."
+            class="glass-button glass-button-primary whatsapp-link"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg class="whatsapp-icon" viewBox="0 0 32 32" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M16.02 3C8.85 3 3.02 8.77 3.02 15.88c0 2.27.6 4.49 1.75 6.45L3 29l6.87-1.78a13.1 13.1 0 0 0 6.15 1.53h.01c7.16 0 13-5.78 13-12.88 0-3.45-1.35-6.69-3.8-9.12A12.94 12.94 0 0 0 16.02 3Zm0 23.55c-1.9 0-3.77-.51-5.4-1.48l-.39-.23-4.08 1.06 1.09-3.96-.25-.4a10.62 10.62 0 0 1-1.65-5.66c0-5.88 4.83-10.67 10.69-10.67 2.83 0 5.5 1.1 7.5 3.12a10.55 10.55 0 0 1 3.12 7.55c0 5.88-4.77 10.67-10.63 10.67Zm5.86-7.99c-.32-.16-1.9-.93-2.2-1.04-.3-.11-.52-.16-.74.16-.22.32-.85 1.04-1.04 1.25-.19.21-.38.24-.7.08-.32-.16-1.35-.5-2.57-1.59-.95-.84-1.59-1.88-1.78-2.2-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.57.16-.19.22-.32.32-.54.11-.21.06-.4-.03-.56-.08-.16-.74-1.76-1.01-2.41-.27-.64-.54-.55-.74-.56h-.63c-.22 0-.57.08-.87.4-.3.32-1.14 1.1-1.14 2.68s1.17 3.11 1.33 3.32c.16.21 2.3 3.5 5.58 4.9.78.34 1.39.55 1.86.7.78.25 1.49.21 2.05.13.63-.1 1.9-.78 2.17-1.54.27-.75.27-1.4.19-1.54-.08-.13-.3-.21-.62-.37Z"
+              />
+            </svg>
+            Consultar menú por WhatsApp
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SPECIALTIES -->
     <section class="signature section-space" id="signature">
       <div class="container">
 
@@ -213,9 +653,8 @@
           </div>
 
           <p class="section-description reveal">
-            Una mirada a los sabores y momentos que forman parte
-            de la experiencia de parrilla.
-            Consulta directamente la disponibilidad del menú.
+            El fuego, los sabores y los platos que hacen especial
+            cada visita a D’Freddy.
           </p>
         </div>
 
@@ -225,7 +664,7 @@
             <div class="signature-image">
               <img
                 src="https://img02.restaurantguru.com/c570-Restaurant-DFreddy-Parrillada-churrasco.jpg"
-                alt="Churrasco asociado a D’Freddy Parrillada"
+                alt="Carne a la parrilla"
                 loading="lazy"
               />
             </div>
@@ -235,11 +674,17 @@
             <div class="signature-card-content">
               <span class="card-kicker">01 / FIRE & GRILL</span>
               <h3>El arte<br />de la parrilla.</h3>
-              <span class="card-arrow">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M7 17 17 7M7 7h10v10"/>
+
+              <button
+                class="card-action"
+                type="button"
+                data-order-item="Parrillada"
+                aria-label="Consultar parrillada por WhatsApp"
+              >
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10" />
                 </svg>
-              </span>
+              </button>
             </div>
           </article>
 
@@ -257,11 +702,17 @@
             <div class="signature-card-content">
               <span class="card-kicker">02 / SHARE THE MOMENT</span>
               <h3>Para<br />compartir.</h3>
-              <span class="card-arrow">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M7 17 17 7M7 7h10v10"/>
+
+              <button
+                class="card-action"
+                type="button"
+                data-order-item="Alitas"
+                aria-label="Consultar alitas por WhatsApp"
+              >
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10" />
                 </svg>
-              </span>
+              </button>
             </div>
           </article>
 
@@ -269,7 +720,7 @@
             <div class="signature-image">
               <img
                 src="https://img02.restaurantguru.com/c059-DFreddy-Parrillada-Santo-Domingo-Este-food.jpg"
-                alt="Plato de comida asociado al restaurante"
+                alt="Plato de comida"
                 loading="lazy"
               />
             </div>
@@ -279,19 +730,26 @@
             <div class="signature-card-content">
               <span class="card-kicker">03 / GOOD TASTE</span>
               <h3>Momentos<br />con sabor.</h3>
-              <span class="card-arrow">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M7 17 17 7M7 7h10v10"/>
+
+              <button
+                class="card-action"
+                type="button"
+                data-order-item="Plato del día"
+                aria-label="Consultar platos disponibles por WhatsApp"
+              >
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10" />
                 </svg>
-              </span>
+              </button>
             </div>
           </article>
+
         </div>
 
         <p class="image-disclaimer">
-          Las fotografías son referencias encontradas en fichas públicas de terceros.
-          Para publicación comercial definitiva, sustituirlas por imágenes oficiales
-          autorizadas por el restaurante.
+          Fotografías de referencia procedentes de una ficha pública de terceros.
+          Deben sustituirse por fotografías oficiales autorizadas antes de la
+          publicación comercial definitiva.
         </p>
       </div>
     </section>
@@ -306,7 +764,7 @@
         />
       </div>
 
-      <div class="statement-overlay"></div>
+      <div class="statement-overlay" aria-hidden="true"></div>
 
       <div class="container statement-content">
         <span class="eyebrow reveal">
@@ -325,18 +783,27 @@
           alrededor de una mesa.
         </p>
 
-        <a href="https://wa.me/18098664933" class="glass-button glass-button-primary reveal" target="_blank" rel="noopener noreferrer">
-          Hablemos de tu visita
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M7 17 17 7M7 7h10v10"/>
+        <a
+          href="https://wa.me/18098664933"
+          class="glass-button glass-button-primary whatsapp-link reveal"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg class="whatsapp-icon" viewBox="0 0 32 32" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M16.02 3C8.85 3 3.02 8.77 3.02 15.88c0 2.27.6 4.49 1.75 6.45L3 29l6.87-1.78a13.1 13.1 0 0 0 6.15 1.53h.01c7.16 0 13-5.78 13-12.88 0-3.45-1.35-6.69-3.8-9.12A12.94 12.94 0 0 0 16.02 3Z"
+            />
           </svg>
+          Hablemos de tu visita
         </a>
       </div>
     </section>
 
-    <!-- GALLERY -->
+    <!-- GALLERY CAROUSEL -->
     <section class="gallery section-space" id="gallery">
       <div class="container">
+
         <div class="section-heading">
           <div>
             <span class="eyebrow reveal">
@@ -352,68 +819,134 @@
 
           <p class="section-description reveal">
             El ambiente, los platos y la experiencia.
-            Descubre más fotografías y novedades en los canales oficiales.
+            Descubre D’Freddy a través de sus imágenes.
           </p>
         </div>
 
-        <div class="gallery-grid">
-          <figure class="gallery-item gallery-item-tall reveal">
-            <img
-              src="https://img02.restaurantguru.com/c7b0-Restaurant-DFreddy-Parrillada-interior.jpg"
-              alt="Interior asociado a D’Freddy Parrillada"
-              loading="lazy"
-            />
-            <figcaption>THE ATMOSPHERE <span>01</span></figcaption>
-          </figure>
+        <div class="gallery-carousel reveal" data-carousel="gallery">
 
-          <figure class="gallery-item reveal">
-            <img
-              src="https://img02.restaurantguru.com/c66a-interior-DFreddy-Parrillada.jpg"
-              alt="Ambiente interior del restaurante"
-              loading="lazy"
-            />
-            <figcaption>THE PLACE <span>02</span></figcaption>
-          </figure>
+          <div class="gallery-carousel-controls">
+            <span class="carousel-caption">D’FREDDY / GALLERY</span>
 
-          <figure class="gallery-item reveal">
-            <img
-              src="https://img02.restaurantguru.com/c483-DFreddy-Parrillada-food.jpg"
-              alt="Comida de parrilla"
-              loading="lazy"
-            />
-            <figcaption>THE FLAVOR <span>03</span></figcaption>
-          </figure>
+            <div class="carousel-controls">
+              <button
+                class="carousel-arrow"
+                type="button"
+                data-carousel-prev
+                aria-label="Fotografía anterior"
+              >
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M19 12H5m7 7-7-7 7-7" />
+                </svg>
+              </button>
 
-          <figure class="gallery-item reveal">
-            <img
-              src="https://img02.restaurantguru.com/c1cf-Restaurant-DFreddy-Parrillada-steak.jpg"
-              alt="Corte de carne"
-              loading="lazy"
-            />
-            <figcaption>THE GRILL <span>04</span></figcaption>
-          </figure>
+              <button
+                class="carousel-arrow"
+                type="button"
+                data-carousel-next
+                aria-label="Fotografía siguiente"
+              >
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M5 12h14m-7-7 7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="gallery-track" data-carousel-track>
+
+            <figure class="gallery-item gallery-item-tall">
+              <img
+                src="https://img02.restaurantguru.com/c7b0-Restaurant-DFreddy-Parrillada-interior.jpg"
+                alt="Interior asociado a D’Freddy Parrillada"
+                loading="lazy"
+              />
+              <figcaption>THE ATMOSPHERE <span>01</span></figcaption>
+            </figure>
+
+            <figure class="gallery-item">
+              <img
+                src="https://img02.restaurantguru.com/c66a-interior-DFreddy-Parrillada.jpg"
+                alt="Ambiente interior del restaurante"
+                loading="lazy"
+              />
+              <figcaption>THE PLACE <span>02</span></figcaption>
+            </figure>
+
+            <figure class="gallery-item">
+              <img
+                src="https://img02.restaurantguru.com/c483-DFreddy-Parrillada-food.jpg"
+                alt="Comida de parrilla"
+                loading="lazy"
+              />
+              <figcaption>THE FLAVOR <span>03</span></figcaption>
+            </figure>
+
+            <figure class="gallery-item">
+              <img
+                src="https://img02.restaurantguru.com/c1cf-Restaurant-DFreddy-Parrillada-steak.jpg"
+                alt="Corte de carne"
+                loading="lazy"
+              />
+              <figcaption>THE GRILL <span>04</span></figcaption>
+            </figure>
+
+            <figure class="gallery-item">
+              <img
+                src="https://img02.restaurantguru.com/c18a-DFreddy-Parrillada-dishes.jpg"
+                alt="Selección de platos"
+                loading="lazy"
+              />
+              <figcaption>THE DISHES <span>05</span></figcaption>
+            </figure>
+
+          </div>
+
+          <div class="gallery-carousel-bottom">
+            <div
+              class="carousel-progress"
+              role="progressbar"
+              aria-label="Progreso de la galería"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+              data-carousel-progress
+            >
+              <span></span>
+            </div>
+
+            <span class="carousel-hint">DESCUBRE LA GALERÍA</span>
+          </div>
         </div>
 
         <div class="gallery-footer reveal">
           <span>FOLLOW THE EXPERIENCE</span>
-          <a href="https://www.instagram.com/dfreddyparrillada/" target="_blank" rel="noopener noreferrer" class="text-link">
+
+          <a
+            href="https://www.instagram.com/dfreddyparrillada/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-link"
+          >
             INSTAGRAM
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M7 17 17 7M7 7h10v10"/>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M7 17 17 7M7 7h10v10" />
             </svg>
           </a>
         </div>
+
       </div>
     </section>
 
     <!-- LOCATION -->
     <section class="location section-space" id="location">
       <div class="container">
+
         <div class="section-heading">
           <div>
             <span class="eyebrow reveal">
               <span class="eyebrow-line"></span>
-              YOUR NEXT STOP
+              TU PRÓXIMA PARADA
             </span>
 
             <h2 class="section-title reveal">
@@ -424,34 +957,40 @@
 
           <p class="section-description reveal">
             Estamos en Santo Domingo Este.
-            Contacta al restaurante para confirmar horario,
+            Contacta al restaurante para confirmar horarios,
             disponibilidad y detalles de tu visita.
           </p>
         </div>
 
         <div class="location-grid">
+
           <div class="location-details glass-panel reveal">
 
             <div class="location-block">
               <span class="location-icon">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
-                  <circle cx="12" cy="10" r="2.5"/>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+                  <circle cx="12" cy="10" r="2.5" />
                 </svg>
               </span>
 
               <div>
-                <small>LOCATION</small>
+                <small>UBICACIÓN</small>
                 <p>
                   Autopista de San Isidro 3<br />
                   Santo Domingo Este<br />
                   República Dominicana
                 </p>
 
-                <a class="text-link" href="https://www.google.com/maps/search/?api=1&query=D%27Freddy+Parrillada+Autopista+San+Isidro" target="_blank" rel="noopener noreferrer">
+                <a
+                  class="text-link"
+                  href="https://www.google.com/maps/search/?api=1&query=D%27Freddy+Parrillada+Autopista+San+Isidro"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   CÓMO LLEGAR
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M7 17 17 7M7 7h10v10"/>
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M7 17 17 7M7 7h10v10" />
                   </svg>
                 </a>
               </div>
@@ -459,37 +998,55 @@
 
             <div class="location-block">
               <span class="location-icon">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 11.2 19a19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.3 4.2 2 2 0 0 1 4.3 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.2 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.5 2Z"/>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 11.2 19a19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.3 4.2 2 2 0 0 1 4.3 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.2 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.5 2Z" />
                 </svg>
               </span>
 
               <div>
-                <small>CONTACT</small>
+                <small>TELÉFONO</small>
                 <a href="tel:+18095924002">809-592-4002</a>
-                <a href="https://wa.me/18098664933" target="_blank" rel="noopener noreferrer">WhatsApp · 809-866-4933</a>
+                <a
+                  href="https://wa.me/18098664933"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="whatsapp-link"
+                >
+                  WhatsApp · 809-866-4933
+                </a>
               </div>
             </div>
 
             <div class="location-block">
               <span class="location-icon">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <circle cx="12" cy="12" r="9"/>
-                  <path d="M12 7v5l3 2"/>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3 2" />
                 </svg>
               </span>
 
               <div>
-                <small>OPENING HOURS</small>
-                <p>Confirma el horario actualizado directamente con el restaurante.</p>
+                <small>HORARIO</small>
+                <p>
+                  Consulta el horario actualizado directamente
+                  con el restaurante antes de tu visita.
+                </p>
               </div>
             </div>
 
-            <a class="glass-button glass-button-primary location-cta" href="https://wa.me/18098664933" target="_blank" rel="noopener noreferrer">
-              Contactar por WhatsApp
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M7 17 17 7M7 7h10v10"/>
+            <a
+              class="glass-button glass-button-primary location-cta whatsapp-link"
+              href="https://wa.me/18098664933"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg class="whatsapp-icon" viewBox="0 0 32 32" aria-hidden="true">
+                <path
+                  fill="currentColor"
+                  d="M16.02 3C8.85 3 3.02 8.77 3.02 15.88c0 2.27.6 4.49 1.75 6.45L3 29l6.87-1.78a13.1 13.1 0 0 0 6.15 1.53h.01c7.16 0 13-5.78 13-12.88 0-3.45-1.35-6.69-3.8-9.12A12.94 12.94 0 0 0 16.02 3Z"
+                />
               </svg>
+              Contactar por WhatsApp
             </a>
           </div>
 
@@ -507,14 +1064,15 @@
               D’FREDDY PARRILLADA
             </div>
           </div>
+
         </div>
       </div>
     </section>
 
     <!-- FINAL CTA -->
     <section class="final-cta">
-      <div class="final-cta-bg"></div>
-      <div class="final-cta-overlay"></div>
+      <div class="final-cta-bg" aria-hidden="true"></div>
+      <div class="final-cta-overlay" aria-hidden="true"></div>
 
       <div class="container final-cta-content">
         <span class="eyebrow reveal">
@@ -524,27 +1082,38 @@
 
         <h2 class="reveal">
           EL PRÓXIMO<br />
-          <em>BRINDIS</em><br />
+          <em>ENCUENTRO</em><br />
           COMIENZA AQUÍ.
         </h2>
 
-        <a href="https://wa.me/18098664933" class="glass-button glass-button-primary reveal" target="_blank" rel="noopener noreferrer">
-          Conecta con D’Freddy
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M7 17 17 7M7 7h10v10"/>
+        <a
+          href="https://wa.me/18098664933"
+          class="glass-button glass-button-primary whatsapp-link reveal"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg class="whatsapp-icon" viewBox="0 0 32 32" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M16.02 3C8.85 3 3.02 8.77 3.02 15.88c0 2.27.6 4.49 1.75 6.45L3 29l6.87-1.78a13.1 13.1 0 0 0 6.15 1.53h.01c7.16 0 13-5.78 13-12.88 0-3.45-1.35-6.69-3.8-9.12A12.94 12.94 0 0 0 16.02 3Z"
+            />
           </svg>
+          Contactar con D’Freddy
         </a>
       </div>
     </section>
 
   </main>
 
+  <!-- FOOTER -->
   <footer class="footer">
     <div class="container footer-main">
-      <a class="brand" href="#home">
-        <span class="brand-symbol">
+
+      <a class="brand" href="#home" aria-label="Volver al inicio">
+        <span class="brand-symbol" aria-hidden="true">
           <span>D</span><span class="brand-symbol-accent">F</span>
         </span>
+
         <span class="brand-copy">
           <strong>D’FREDDY</strong>
           <small>PARRILLADA</small>
@@ -557,17 +1126,30 @@
       </p>
 
       <div class="footer-social">
-        <a href="https://www.instagram.com/dfreddyparrillada/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="3" y="3" width="18" height="18" rx="5"/>
-            <circle cx="12" cy="12" r="4"/>
-            <circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/>
+        <a
+          href="https://www.instagram.com/dfreddyparrillada/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Instagram de D’Freddy"
+        >
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="5" />
+            <circle cx="12" cy="12" r="4" />
+            <circle cx="17.5" cy="6.5" r=".8" fill="currentColor" />
           </svg>
         </a>
-        <a href="https://wa.me/18098664933" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20l1.2-5.3A8.5 8.5 0 1 1 21 11.5Z"/>
-            <path d="M8.5 8.5c.4 2.4 2.4 4.4 4.8 4.8"/>
+
+        <a
+          href="https://wa.me/18098664933"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="WhatsApp de D’Freddy"
+        >
+          <svg class="whatsapp-icon" viewBox="0 0 32 32" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M16.02 3C8.85 3 3.02 8.77 3.02 15.88c0 2.27.6 4.49 1.75 6.45L3 29l6.87-1.78a13.1 13.1 0 0 0 6.15 1.53h.01c7.16 0 13-5.78 13-12.88 0-3.45-1.35-6.69-3.8-9.12A12.94 12.94 0 0 0 16.02 3Z"
+            />
           </svg>
         </a>
       </div>
@@ -575,15 +1157,24 @@
 
     <div class="container footer-bottom">
       <span>© <span id="currentYear"></span> D’Freddy Parrillada</span>
-      <a href="#home">BACK TO TOP ↑</a>
+      <a href="#home">VOLVER ARRIBA ↑</a>
       <span>Digital experience by WilkyJams Dev</span>
     </div>
   </footer>
 
-  <a class="floating-whatsapp" href="https://wa.me/18098664933" target="_blank" rel="noopener noreferrer" aria-label="Abrir WhatsApp">
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20l1.2-5.3A8.5 8.5 0 1 1 21 11.5Z"/>
-      <path d="M8.5 8.5c.4 2.4 2.4 4.4 4.8 4.8"/>
+  <!-- FLOATING WHATSAPP -->
+  <a
+    class="floating-whatsapp whatsapp-link"
+    href="https://wa.me/18098664933"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Abrir conversación con D’Freddy por WhatsApp"
+  >
+    <svg class="whatsapp-icon" viewBox="0 0 32 32" aria-hidden="true">
+      <path
+        fill="currentColor"
+        d="M16.02 3C8.85 3 3.02 8.77 3.02 15.88c0 2.27.6 4.49 1.75 6.45L3 29l6.87-1.78a13.1 13.1 0 0 0 6.15 1.53h.01c7.16 0 13-5.78 13-12.88 0-3.45-1.35-6.69-3.8-9.12A12.94 12.94 0 0 0 16.02 3Z"
+      />
     </svg>
   </a>
 
